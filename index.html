@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BIBLIORED - Red de Bibliotecas Municipales: consulta digital, disponibilidad presencial y gestión administrativa.">
+  <title>BIBLIORED | Red de Bibliotecas Municipales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO CONSISTENTE -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#pantalla-1" class="brand-logo" data-nav="pantalla-1" aria-label="BIBLIORED Inicio">
+          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2V5.5z" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">BIBLIORED</span>
+        </a>
+        <span class="brand-subtitle">Red de Bibliotecas Municipales</span>
+      </div>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal del sistema">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-link is-active" data-target="pantalla-1" aria-current="page">
+              1. Catálogo y Lectura
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-target="pantalla-2">
+              2. Disponibilidad de Recursos
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-target="pantalla-3">
+              3. Validación y Gestión
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido-principal" class="site-main" tabindex="-1">
+    <div class="container">
+      <!-- Región de mensajes accesibles (Heurística de visibilidad del estado del sistema) -->
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- =========================================================
+           PANTALLA 1: CONSULTA DIGITAL Y MÓDULO DE LECTURA
+           ========================================================= -->
+      <section id="pantalla-1" class="screen is-visible" aria-labelledby="titulo-p1">
+        <h1 id="titulo-p1" class="sr-only">Pantalla 1: Búsqueda, perfil y lectura digital</h1>
+
+        <!-- Fila superior: Buscar + Módulo de perfil al costado derecho -->
+        <div class="p1-top-bar">
+          <form id="form-buscar-p1" class="search-box card" role="search" aria-label="Buscar en el catálogo digital">
+            <label for="input-buscar-p1" class="search-label">Buscar en BIBLIORED</label>
+            <div class="search-controls">
+              <input
+                type="search"
+                id="input-buscar-p1"
+                name="q"
+                placeholder="Buscar título, autor o tema..."
+                value="Harry Potter y el prisionero de Azkaban"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-primary">Buscar</button>
+            </div>
+          </form>
+
+          <aside class="profile-module card" aria-label="Módulo de perfil de usuario">
+            <img
+              src="img/perfil-usuario.png"
+              alt="Foto de perfil de Ana Torres"
+              class="profile-avatar"
+              width="56"
+              height="56"
+            >
+            <div class="profile-info">
+              <p class="profile-name">Ana Torres <span class="demo-tag">Usuario ficticio</span></p>
+              <p class="profile-meta">Lectora Digital · Carnet #BR-2041</p>
+              <p class="profile-status">Última lectura: Cap. 2, Pág. 5</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Filtros horizontales: Categoría, Edad, A-Z, Modalidad -->
+        <section class="filter-bar card" aria-label="Filtros de catálogo digital">
+          <div class="filter-group">
+            <label for="p1-categoria">Categoría</label>
+            <select id="p1-categoria" name="categoria">
+              <option value="fantasia" selected>Fantasía y Ficción</option>
+              <option value="literatura">Literatura General</option>
+              <option value="historia">Historia</option>
+              <option value="ciencia">Ciencia y Tecnología</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p1-edad">Edad</label>
+            <select id="p1-edad" name="edad">
+              <option value="juvenil" selected>Juvenil (12+)</option>
+              <option value="infantil">Infantil (6-11)</option>
+              <option value="adulto">Adulto (18+)</option>
+              <option value="todas">Todas las edades</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p1-orden">A-Z</label>
+            <select id="p1-orden" name="orden">
+              <option value="az" selected>A - Z</option>
+              <option value="za">Z - A</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p1-modalidad">Modalidad</label>
+            <select id="p1-modalidad" name="modalidad">
+              <option value="digital" selected>Digital</option>
+              <option value="presencial">Presencial</option>
+              <option value="mixta">Digital y Presencial</option>
+            </select>
+          </div>
+
+          <div class="filter-action">
+            <button type="button" id="btn-aplicar-p1" class="btn btn-secondary">Aplicar</button>
+          </div>
+        </section>
+
+        <!-- Libro seleccionado de manera horizontal -->
+        <article class="selected-book-horizontal card" aria-labelledby="libro-p1-titulo">
+          <div class="book-cover-wrap">
+            <img
+              src="img/harry-potter-azkaban.jpg"
+              alt="Portada del libro Harry Potter y el prisionero de Azkaban"
+              class="book-cover"
+              width="150"
+              height="220"
+            >
+          </div>
+          <div class="book-horizontal-content">
+            <div class="book-header-row">
+              <div>
+                <span class="badge badge-blue">Libro seleccionado</span>
+                <span class="badge badge-outline">Modalidad: Digital</span>
+              </div>
+              <span class="sync-note">Información sincronizada en línea</span>
+            </div>
+            <h2 id="libro-p1-titulo" class="book-title">Harry Potter y el prisionero de Azkaban</h2>
+            <p class="book-meta">
+              <strong>Autor:</strong> J. K. Rowling &nbsp;|&nbsp;
+              <strong>Categoría:</strong> Fantasía y Ficción &nbsp;|&nbsp;
+              <strong>Edad:</strong> 12+ &nbsp;|&nbsp;
+              <strong>Código:</strong> DIG-HP-003
+            </p>
+            <p class="book-desc">
+              Edición digital disponible para lectura directa desde computadora, tableta o celular sin necesidad de acudir a la sede municipal.
+            </p>
+            <div class="book-horizontal-footer">
+              <span class="reading-progress-pill">Progreso guardado: Capítulo 2 · Página 5</span>
+              <a href="#modulo-lectura" class="btn btn-accent">Ir a lectura actual</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Módulo de lectura abajo (empieza desde Capítulo 2, Página 5) -->
+        <section id="modulo-lectura" class="reader-module card" aria-labelledby="titulo-lector">
+          <div class="reader-header">
+            <div>
+              <h2 id="titulo-lector" class="section-title">Módulo de lectura</h2>
+              <p id="lector-ubicacion" class="reader-location">
+                Harry Potter y el prisionero de Azkaban — <strong>Capítulo 2, Página 5</strong>
+              </p>
+            </div>
+            <div class="reader-controls" role="group" aria-label="Controles de páginas de lectura">
+              <button type="button" id="btn-pag-anterior" class="btn btn-secondary" aria-label="Página anterior">
+                Anterior
+              </button>
+              <span id="indicador-pagina" class="page-indicator" aria-live="polite">Cap. 2 · Pág. 5</span>
+              <button type="button" id="btn-pag-siguiente" class="btn btn-secondary" aria-label="Página siguiente">
+                Siguiente
+              </button>
+            </div>
+          </div>
+
+          <div id="contenido-lectura" class="reader-body" tabindex="0" aria-label="Texto de lectura de demostración">
+            <h3 class="reader-chapter-heading">Capítulo 2 — Página 5</h3>
+            <p>
+              <em>[Texto ficticio de demostración para el visor de lectura de BIBLIORED]</em>
+            </p>
+            <p>
+              La mañana avanzaba con calma en la sala de lectura digital mientras la historia retomaba su curso en el segundo capítulo. Cada detalle de la narración quedaba organizado por página para permitir que el lector continúe exactamente desde el punto donde detuvo su última sesión.
+            </p>
+            <p>
+              Gracias a la sincronización de BIBLIORED, el punto de lectura (Capítulo 2, Página 5) se mantiene disponible desde cualquier dispositivo electrónico conectado a la red municipal, evitando desplazamientos innecesarios para consultar el ejemplar.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 2: DISPONIBILIDAD DE RECURSOS (PRESENCIAL)
+           ========================================================= -->
+      <section id="pantalla-2" class="screen" aria-labelledby="titulo-p2" hidden>
+        <div class="screen-heading">
+          <h1 id="titulo-p2" class="page-title">Disponibilidad de recursos</h1>
+          <p class="page-subtitle">Consulta en tiempo real de ejemplares presenciales y ambientes de estudio de la red municipal.</p>
+        </div>
+
+        <!-- Filtros horizontales: Categoría, Edad, A-Z, Modalidad -->
+        <section class="filter-bar card" aria-label="Filtros de disponibilidad de recursos">
+          <div class="filter-group">
+            <label for="p2-categoria">Categoría</label>
+            <select id="p2-categoria" name="categoria">
+              <option value="narrativa" selected>Narrativa e Historia</option>
+              <option value="literatura">Literatura General</option>
+              <option value="investigacion">Investigación</option>
+              <option value="infantil">Infantil y Juvenil</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p2-edad">Edad</label>
+            <select id="p2-edad" name="edad">
+              <option value="todas" selected>Todas las edades</option>
+              <option value="infantil">Infantil (6-11)</option>
+              <option value="juvenil">Juvenil (12-17)</option>
+              <option value="adulto">Adulto (18+)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p2-orden">A-Z</label>
+            <select id="p2-orden" name="orden">
+              <option value="az" selected>A - Z</option>
+              <option value="za">Z - A</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="p2-modalidad">Modalidad</label>
+            <select id="p2-modalidad" name="modalidad">
+              <option value="presencial" selected>Presencial</option>
+              <option value="digital">Digital</option>
+            </select>
+          </div>
+
+          <div class="filter-action">
+            <button type="button" id="btn-aplicar-p2" class="btn btn-secondary">Aplicar</button>
+          </div>
+        </section>
+
+        <!-- Bloque central: Libro seleccionado (El libro de Noé - Presencial) + Disponibilidad de ambientes -->
+        <div class="p2-mid-grid">
+          <article class="card selected-book-p2" aria-labelledby="libro-p2-titulo">
+            <div class="book-p2-layout">
+              <img
+                src="img/el-libro-de-noe.jpg"
+                alt="Portada del libro El libro de Noé"
+                class="book-cover"
+                width="140"
+                height="205"
+              >
+              <div class="book-p2-details">
+                <span class="badge badge-blue">Libro seleccionado</span>
+                <h2 id="libro-p2-titulo" class="book-title">El libro de Noé</h2>
+                <p class="book-meta"><strong>Modalidad:</strong> Presencial</p>
+                <p class="book-meta"><strong>Código físico:</strong> PRE-NOE-108</p>
+                <p class="book-desc">
+                  Ejemplar verificado en estantería física. Su estado publicado coincide con el registro interno de sede.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <section class="card environments-module" aria-labelledby="titulo-ambientes">
+            <div class="module-header-inline">
+              <h2 id="titulo-ambientes" class="section-title">Disponibilidad de ambientes</h2>
+              <span class="demo-tag">Datos ficticios</span>
+            </div>
+            <ul class="environment-list">
+              <li class="environment-item">
+                <div>
+                  <strong>Sala de Lectura Central</strong>
+                  <p>Sede Central · Aforo: 18 / 30 plazas</p>
+                </div>
+                <span class="status-pill status-available">Disponible</span>
+              </li>
+              <li class="environment-item">
+                <div>
+                  <strong>Sala de Estudio Silenciosa B</strong>
+                  <p>Sede Norte · Aforo: 6 / 12 plazas</p>
+                </div>
+                <span class="status-pill status-available">Disponible</span>
+              </li>
+              <li class="environment-item">
+                <div>
+                  <strong>Sala Grupal Multimedia</strong>
+                  <p>Sede Sur · Aforo: 10 / 10 plazas</p>
+                </div>
+                <span class="status-pill status-busy">Ocupado hasta 15:00</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Módulo inferior: El libro de Noé disponible + sedes, ambiente, horarios, tiempo de devolución + Separar libro -->
+        <section class="card reservation-module" aria-labelledby="titulo-reserva-noe">
+          <div class="reservation-header">
+            <div>
+              <h2 id="titulo-reserva-noe" class="section-title">El libro de Noé</h2>
+              <p class="reservation-subtitle">Verificación presencial lista para separación</p>
+            </div>
+            <span id="estado-libro-noe" class="status-pill status-available">Disponible</span>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="detail-label">Sedes</span>
+              <p class="detail-value">Sede Central (2 ej.) · Sede Norte (1 ej.)</p>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Ambiente</span>
+              <p class="detail-value">Sala de Lectura Central — Estante B-04</p>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Horarios de atención</span>
+              <p class="detail-value">Lunes a sábado: 08:30 a 20:00 · Domingo: 09:00 a 14:00</p>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Tiempo de devolución</span>
+              <p class="detail-value">7 días calendario (renovable por 3 días)</p>
+            </div>
+          </div>
+
+          <div class="reservation-footer">
+            <p id="mensaje-separacion" class="helper-note" aria-live="polite">
+              Separa el ejemplar antes de trasladarte a la sede para asegurar su disponibilidad.
+            </p>
+            <button type="button" id="btn-separar-libro" class="btn btn-accent btn-large">
+              Separar libro
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- =========================================================
+           PANTALLA 3: VALIDACIÓN DE USUARIO Y GESTIÓN ADMINISTRATIVA
+           ========================================================= -->
+      <section id="pantalla-3" class="screen" aria-labelledby="titulo-p3" hidden>
+        <div class="screen-heading">
+          <h1 id="titulo-p3" class="page-title">Validación de usuario y gestión</h1>
+          <p class="page-subtitle">Panel administrativo para validar préstamos, supervisar plazos y atender reclamos.</p>
+        </div>
+
+        <!-- Módulo superior: Validación de usuario (Pedro Pérez, El libro de Noé + botón Validar registro al costado) -->
+        <section class="card validation-module" aria-labelledby="titulo-validacion">
+          <div class="validation-info">
+            <span class="badge badge-blue">Validación de usuario</span>
+            <h2 id="titulo-validacion" class="section-title">Solicitud pendiente de confirmación</h2>
+            <dl class="validation-data">
+              <div>
+                <dt>Usuario:</dt>
+                <dd><strong>Pedro Pérez</strong> <span class="demo-tag">Dato ficticio</span></dd>
+              </div>
+              <div>
+                <dt>Recurso solicitado:</dt>
+                <dd><strong>El libro de Noé</strong> (Modalidad presencial)</dd>
+              </div>
+              <div>
+                <dt>Estado actual:</dt>
+                <dd id="estado-validacion-pedro"><span class="status-pill status-pending">Pendiente de validación</span></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="validation-action">
+            <button type="button" id="btn-validar-registro" class="btn btn-accent btn-large">
+              Validar registro
+            </button>
+          </div>
+        </section>
+
+        <!-- Módulo central (2 columnas): Izquierda días L-D verticales con botón Ver | Derecha detalle del día -->
+        <div class="p3-middle-grid">
+          <!-- Usuarios registrados L-D verticales -->
+          <section class="card days-panel" aria-labelledby="titulo-dias">
+            <h2 id="titulo-dias" class="section-title">Usuarios registrados</h2>
+            <p class="helper-note">Selecciona un día para consultar los préstamos activos.</p>
+            <ul class="days-vertical-list" role="list">
+              <li class="day-row is-selected" data-day="lunes">
+                <span class="day-initial" aria-hidden="true">L</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="lunes" aria-label="Ver usuarios registrados del día Lunes" aria-pressed="true">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="martes">
+                <span class="day-initial" aria-hidden="true">M</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="martes" aria-label="Ver usuarios registrados del día Martes" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="miercoles">
+                <span class="day-initial" aria-hidden="true">M</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="miercoles" aria-label="Ver usuarios registrados del día Miércoles" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="jueves">
+                <span class="day-initial" aria-hidden="true">J</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="jueves" aria-label="Ver usuarios registrados del día Jueves" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="viernes">
+                <span class="day-initial" aria-hidden="true">V</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="viernes" aria-label="Ver usuarios registrados del día Viernes" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="sabado">
+                <span class="day-initial" aria-hidden="true">S</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="sabado" aria-label="Ver usuarios registrados del día Sábado" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+              <li class="day-row" data-day="domingo">
+                <span class="day-initial" aria-hidden="true">D</span>
+                <button type="button" class="btn btn-secondary btn-ver-dia" data-day="domingo" aria-label="Ver usuarios registrados del día Domingo" aria-pressed="false">
+                  Ver
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Módulo al costado: Día Lunes (dinámico), nombres, tiempo restante, filtrar y mandar aviso -->
+          <section class="card day-detail-panel" aria-labelledby="titulo-dia-seleccionado">
+            <div class="day-detail-header">
+              <div>
+                <h2 id="titulo-dia-seleccionado" class="section-title">Día Lunes</h2>
+                <p class="helper-note">Lista de usuarios con préstamo vigente y tiempo restante de devolución (datos ficticios).</p>
+              </div>
+              <div class="day-filter-controls">
+                <label for="filtro-usuarios-dia" class="sr-only">Filtrar usuarios por estado o nombre</label>
+                <select id="filtro-usuarios-dia" aria-label="Filtrar usuarios por tiempo restante">
+                  <option value="todos">Filtrar: Todos</option>
+                  <option value="urgente">Por vencer (≤ 24 h)</option>
+                  <option value="normal">En plazo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nombre de usuario</th>
+                    <th scope="col">Recurso</th>
+                    <th scope="col">Tiempo restante</th>
+                    <th scope="col">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-usuarios-dia">
+                  <!-- Renderizado dinámico con JavaScript puro -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="day-detail-footer">
+              <p id="aviso-feedback" class="helper-note" aria-live="polite">
+                Envía un recordatorio de devolución a los usuarios visibles en la lista.
+              </p>
+              <button type="button" id="btn-mandar-aviso-general" class="btn btn-accent">
+                Mandar aviso
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Módulo abajo: Resolución de reclamos y necesidades -->
+        <section class="card claims-module" aria-labelledby="titulo-reclamos">
+          <div class="module-header-inline">
+            <div>
+              <h2 id="titulo-reclamos" class="section-title">Resolución de reclamos y necesidades</h2>
+              <p class="helper-note">Registro de incidencias reportadas por usuarios para evitar discrepancias de información (datos ficticios).</p>
+            </div>
+          </div>
+
+          <ul class="claims-list" id="lista-reclamos">
+            <li class="claim-item">
+              <div class="claim-content">
+                <p class="claim-title"><strong>#REC-104 · Diferencia de horario telefónico</strong> — Lucía Mendoza</p>
+                <p class="claim-desc">Reportó que por teléfono indicaron cierre a las 18:00 en Sede Norte, pero en la web figuraba 20:00.</p>
+              </div>
+              <div class="claim-actions">
+                <span class="status-pill status-pending">En atención</span>
+                <button type="button" class="btn btn-secondary btn-resolver-reclamo">Marcar resuelto</button>
+              </div>
+            </li>
+
+            <li class="claim-item">
+              <div class="claim-content">
+                <p class="claim-title"><strong>#NEC-209 · Solicitud de acceso con lector de pantalla</strong> — Carlos Quispe</p>
+                <p class="claim-desc">Requiere confirmar disponibilidad de versión digital accesible para textos de historia local.</p>
+              </div>
+              <div class="claim-actions">
+                <span class="status-pill status-pending">En atención</span>
+                <button type="button" class="btn btn-secondary btn-resolver-reclamo">Marcar resuelto</button>
+              </div>
+            </li>
+
+            <li class="claim-item">
+              <div class="claim-content">
+                <p class="claim-title"><strong>#REC-107 · Ejemplar presencial no actualizado</strong> — Rosa Villanueva</p>
+                <p class="claim-desc">Acudió por un título que figuraba libre sin reserva previa; se solicita actualizar estado en ventanilla.</p>
+              </div>
+              <div class="claim-actions">
+                <span class="status-pill status-available">Resuelto</span>
+                <button type="button" class="btn btn-secondary btn-resolver-reclamo" disabled>Atendido</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA CONSISTENTE -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">BIBLIORED</h2>
+        <p class="footer-text">
+          Red de Bibliotecas de la Municipalidad Distrital de San Valle del Sol <em>(Municipalidad ficticia con fines demostrativos)</em>.
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Contactos municipales</h3>
+        <ul class="footer-list">
+          <li><strong>Teléfono central:</strong> (01) 555-0190</li>
+          <li><strong>Correo electrónico:</strong> contacto@bibliored-sanvalle.gob.ejemplo</li>
+          <li><strong>Dirección:</strong> Av. Cultura 450, Plaza Cívica, San Valle del Sol</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Horario de atención</h3>
+        <ul class="footer-list">
+          <li>Lunes a sábado: 08:30 – 20:00</li>
+          <li>Domingos: 09:00 – 14:00</li>
+          <li>Plataforma digital: 24 horas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 BIBLIORED · Municipalidad Ficticia de San Valle del Sol. Prototipo estático sin base de datos real.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
